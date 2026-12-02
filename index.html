@@ -41,8 +41,9 @@
     <nav class="site-nav" id="site-nav" aria-label="Navegación principal">
       <a href="#servicios">Servicios</a>
       <a href="#cobertura">Cobertura</a>
-      <a href="#preguntas">Preguntas</a>
+      <a href="#cotizacion">Cotización</a>
       <a href="#contacto">Contacto</a>
+      <a href="#preguntas">Preguntas</a>
     </nav>
     <button class="menu-toggle" id="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -55,7 +56,9 @@
   <section class="hero" aria-labelledby="hero-title">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <h1 class="hero-brand" id="hero-title">Cerrajería Milán</h1>
+        <h1 class="hero-brand-logo" id="hero-title">
+          <img src="/cerrajeria-milan/assets/brand/03_logo_negro_transparente.png" width="1024" height="366" fetchpriority="high" alt="Cerrajería Milán">
+        </h1>
         <p class="hero-role">Cerrajería de emergencia.</p>
         <p class="hero-availability">24/7</p>
         <p class="hero-lead">Apertura de autos y casas, llaves de auto con chip y cerrajería para negocios.</p>
@@ -69,20 +72,15 @@
           </div>
           <div class="hero-trust-item">
             <strong>30 días de garantía</strong>
-            <span>Consulta las condiciones de tu servicio</span>
           </div>
         </div>
       </div>
 
-      <figure class="hero-visual">
+      <div class="hero-visual">
         <div class="hero-frame">
-          <picture>
-            <source media="(max-width: 768px)" srcset="/cerrajeria-milan/assets/milan-noche-movil.webp">
-            <img src="/cerrajeria-milan/assets/milan-noche-1040.webp" srcset="/cerrajeria-milan/assets/milan-noche-640.webp 640w, /cerrajeria-milan/assets/milan-noche-1040.webp 1040w, /cerrajeria-milan/assets/milan-noche-1440.webp 1440w" sizes="(min-width: 1025px) 40vw, 94vw" width="1040" height="693" fetchpriority="high" alt="Llave electrónica junto a la puerta de un auto azul oscuro">
-          </picture>
+          <img src="/cerrajeria-milan/assets/brand/maps_logo_claro_1080x1080.png" width="1024" height="1024" fetchpriority="high" alt="Emblema circular de Cerrajería Milán">
         </div>
-        <figcaption>Imagen ilustrativa</figcaption>
-      </figure>
+      </div>
     </div>
   </section>
 
@@ -105,7 +103,7 @@
             </a>
           </div>
           <div class="service-photo">
-            <img src="/cerrajeria-milan/assets/milan-auto-tarjeta.webp" alt="Llave electrónica de auto sobre una mesa de trabajo" width="500" height="370" loading="lazy" decoding="async">
+            <img src="/cerrajeria-milan/assets/brand/maps_logo_claro_1080x1080.png" alt="Cerrajería Milán · Servicio automotriz" width="1024" height="1024" loading="lazy" decoding="async">
           </div>
         </article>
 
@@ -120,7 +118,7 @@
             </a>
           </div>
           <div class="service-photo">
-            <img src="/cerrajeria-milan/assets/milan-casa-tarjeta.webp" alt="Cerradura y manija de acero en una puerta residencial azul" width="500" height="370" loading="lazy" decoding="async">
+            <img src="/cerrajeria-milan/assets/brand/maps_logo_claro_1080x1080.png" alt="Cerrajería Milán · Servicio residencial" width="1024" height="1024" loading="lazy" decoding="async">
           </div>
         </article>
 
@@ -135,7 +133,7 @@
             </a>
           </div>
           <div class="service-photo">
-            <img src="/cerrajeria-milan/assets/milan-negocio-tarjeta.webp" alt="Cerradura en la entrada de vidrio de una oficina" width="500" height="370" loading="lazy" decoding="async">
+            <img src="/cerrajeria-milan/assets/brand/maps_logo_claro_1080x1080.png" alt="Cerrajería Milán · Servicio empresarial" width="1024" height="1024" loading="lazy" decoding="async">
           </div>
         </article>
       </div>
@@ -150,13 +148,13 @@
           <span class="map-key"><span class="map-swatch" aria-hidden="true"></span> Zona de cobertura</span>
           <span class="map-key map-key--muted"><span class="map-swatch map-swatch--neutral" aria-hidden="true"></span> Otras alcaldías</span>
         </div>
-        <a class="map-source" href="https://www.datos.cdmx.gob.mx/es/dataset/alcaldias" rel="noopener noreferrer" target="_blank">Límites INEGI · Datos Abiertos CDMX</a>
       </div>
 
       <figure class="coverage-stage">
         <svg class="cdmx-map" viewBox="36 4 284 260" width="284" height="260" role="img" aria-labelledby="cdmx-map-title cdmx-map-desc">
           <title id="cdmx-map-title">Mapa de cobertura de Cerrajería Milán en Ciudad de México</title>
           <desc id="cdmx-map-desc">Mapa vectorial de las 16 alcaldías de la Ciudad de México. Las zonas atendidas, resaltadas en azul, son Iztapalapa, Tláhuac e Iztacalco.</desc>
+          <metadata>Fuente cartográfica: Límites de alcaldías INEGI · Datos Abiertos CDMX (https://www.datos.cdmx.gob.mx/es/dataset/alcaldias)</metadata>
           <text class="map-city-tag" x="48" y="28">CDMX</text>
           <g aria-label="Límites de las 16 alcaldías de la Ciudad de México">
             <path class="uncovered" d="M124.9,50.4 127.1,50.9 128.8,49.9 135.7,52.5 141.5,69.5 138.4,70.4 134.9,70.0 133.1,72.0 132.8,73.3 122.3,71.4 122.5,70.0 121.3,69.6 121.2,66.9 116.9,65.7 114.5,66.7 108.4,65.0 112.7,49.9 113.6,48.0 115.4,46.9Z"><title>Azcapotzalco</title></path>
@@ -194,42 +192,7 @@
     </div>
   </section>
 
-  <section class="block block--band" id="preguntas" aria-labelledby="preguntas-title">
-    <div class="wrap faq-layout">
-      <div class="faq-heading">
-        <h2 id="preguntas-title">Preguntas frecuentes</h2>
-      </div>
-
-      <div class="question-list">
-        <details>
-          <summary><span>¿Qué tipos de servicio realizan?</span><span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
-          <div class="faq-answer"><p>Atendemos cerrajería automotriz (incluidas llaves con chip), residencial y empresarial.</p></div>
-        </details>
-        <details>
-          <summary><span>¿Cómo funciona la atención de emergencias?</span><span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
-          <div class="faq-answer"><p>Operamos 24/7. Para atención inmediata, comunícate directamente por teléfono.</p></div>
-        </details>
-        <details>
-          <summary><span>¿Cómo confirmo si atienden mi ubicación?</span><span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
-          <div class="faq-answer"><p>La cobertura corresponde a las tres alcaldías indicadas en el mapa. Al comunicarte, menciona tu colonia.</p></div>
-        </details>
-        <details>
-          <summary><span>¿Qué formas de pago aceptan?</span><span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
-          <div class="faq-answer"><p>Aceptamos tarjetas de crédito y débito, efectivo y transferencia.</p></div>
-        </details>
-        <details>
-          <summary><span>¿El servicio incluye garantía?</span><span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
-          <div class="faq-answer"><p>Sí, 30 días de garantía. Consulta las condiciones aplicables al solicitar tu trabajo.</p></div>
-        </details>
-        <details>
-          <summary><span>¿Cómo conozco el costo de mi servicio?</span><span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
-          <div class="faq-answer"><p>El importe depende del tipo de trabajo y se confirma al revisar tu caso. Puedes preparar tu solicitud en el cotizador de abajo.</p></div>
-        </details>
-      </div>
-    </div>
-  </section>
-
-  <section class="block" id="cotizacion" aria-labelledby="cotizacion-titulo">
+  <section class="block block--band" id="cotizacion" aria-labelledby="cotizacion-titulo">
     <div class="wrap">
       <div class="quote-header">
         <div>
@@ -359,7 +322,7 @@
     </div>
   </section>
 
-  <section class="block block--band" id="contacto" aria-labelledby="contacto-title">
+  <section class="block" id="contacto" aria-labelledby="contacto-title">
     <div class="wrap contact-layout">
       <div>
         <h2 id="contacto-title">Contacto</h2>
@@ -395,24 +358,6 @@
           </li>
         </ul>
       </div>
-    </div>
-  </section>
-
-  <section class="payment-strip" id="pagos" aria-labelledby="pagos-title">
-    <div class="wrap payment-row">
-      <h2 id="pagos-title">Métodos de pago</h2>
-      <ul class="payment-methods">
-        <li class="payment-item">
-          <span>Crédito y débito</span>
-          <ul class="card-marks" aria-label="Marcas de tarjeta aceptadas">
-            <li><img src="/cerrajeria-milan/assets/brand/visa.svg" alt="Visa" width="68" height="32" decoding="async"></li>
-            <li><img src="/cerrajeria-milan/assets/brand/mastercard.svg" alt="Mastercard" width="68" height="32" decoding="async"></li>
-            <li><img src="/cerrajeria-milan/assets/brand/american-express.svg" alt="American Express" width="68" height="32" decoding="async"></li>
-          </ul>
-        </li>
-        <li class="payment-item payment-item--divider"><span>Efectivo</span></li>
-        <li class="payment-item payment-item--divider"><span>Transferencia</span></li>
-      </ul>
     </div>
   </section>
 
@@ -477,6 +422,65 @@
       </div>
     </div>
   </section>
+
+  <section class="payment-strip" id="pagos" aria-labelledby="pagos-title">
+    <div class="wrap payment-row">
+      <h2 id="pagos-title">Métodos de pago</h2>
+      <ul class="payment-methods">
+        <li class="payment-item">
+          <span>Crédito y débito</span>
+          <ul class="card-marks" aria-label="Marcas de tarjeta aceptadas">
+            <li><img src="/cerrajeria-milan/assets/brand/visa.svg" alt="Visa" width="68" height="32" decoding="async"></li>
+            <li><img src="/cerrajeria-milan/assets/brand/mastercard.svg" alt="Mastercard" width="68" height="32" decoding="async"></li>
+            <li><img src="/cerrajeria-milan/assets/brand/american-express.svg" alt="American Express" width="68" height="32" decoding="async"></li>
+          </ul>
+        </li>
+        <li class="payment-item payment-item--divider">
+          <svg class="payment-method-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.2"/><path d="M6 12h.01M18 12h.01"/></svg>
+          <span>Efectivo</span>
+        </li>
+        <li class="payment-item payment-item--divider">
+          <svg class="payment-method-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 22h18M6 18v-7M10 18v-7M14 18v-7M18 18v-7M12 2 2 7h20L12 2Z"/></svg>
+          <span>Transferencia bancaria</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block block--band" id="preguntas" aria-labelledby="preguntas-title">
+    <div class="wrap faq-layout">
+      <div class="faq-heading">
+        <h2 id="preguntas-title">Preguntas frecuentes</h2>
+      </div>
+
+      <div class="question-list">
+        <details>
+          <summary><span>¿Qué tipos de servicio realizan?</span><span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+          <div class="faq-answer"><p>Atendemos cerrajería automotriz (incluidas llaves con chip), residencial y empresarial.</p></div>
+        </details>
+        <details>
+          <summary><span>¿Cómo funciona la atención de emergencias?</span><span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+          <div class="faq-answer"><p>Operamos 24/7. Para atención inmediata, comunícate directamente por teléfono.</p></div>
+        </details>
+        <details>
+          <summary><span>¿Cómo confirmo si atienden mi ubicación?</span><span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+          <div class="faq-answer"><p>La cobertura corresponde a las tres alcaldías indicadas en el mapa. Al comunicarte, menciona tu colonia.</p></div>
+        </details>
+        <details>
+          <summary><span>¿Qué formas de pago aceptan?</span><span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+          <div class="faq-answer"><p>Aceptamos tarjetas de crédito y débito, efectivo y transferencia bancaria.</p></div>
+        </details>
+        <details>
+          <summary><span>¿El servicio incluye garantía?</span><span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+          <div class="faq-answer"><p>Sí, 30 días de garantía. Consulta las condiciones aplicables al solicitar tu trabajo.</p></div>
+        </details>
+        <details>
+          <summary><span>¿Cómo conozco el costo de mi servicio?</span><span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+          <div class="faq-answer"><p>El importe depende del tipo de trabajo y se confirma al revisar tu caso. Puedes preparar tu solicitud en la sección de Cotización.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer class="site-footer">
@@ -488,9 +492,9 @@
       <nav class="footer-nav" aria-label="Navegación al pie">
         <a href="#servicios">Servicios</a>
         <a href="#cobertura">Cobertura</a>
-        <a href="#preguntas">Preguntas</a>
         <a href="#cotizacion">Cotización</a>
         <a href="#contacto">Contacto</a>
+        <a href="#preguntas">Preguntas</a>
       </nav>
     </div>
     <div class="footer-bottom">
