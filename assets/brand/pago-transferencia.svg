@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 38 24" width="38" height="24" fill="none" aria-labelledby="pi-transferencia">
+  <title id="pi-transferencia">Transferencia bancaria</title>
+  <rect x="0.5" y="0.5" width="37" height="23" rx="3" fill="#144A8A"/>
+  <rect x="0.5" y="0.5" width="37" height="23" rx="3" stroke="#0C2038" stroke-opacity="0.14"/>
+  <!-- Minimalist bank facade (left) -->
+  <path d="M12.5 5.6 6.2 9h12.6l-6.3-3.4Z" fill="#FFFFFF"/>
+  <rect x="6.5" y="9.4" width="12" height="1.15" rx="0.4" fill="#DCEBFF"/>
+  <rect x="7.8" y="11.2" width="1.5" height="5.2" rx="0.4" fill="#FFFFFF"/>
+  <rect x="11.75" y="11.2" width="1.5" height="5.2" rx="0.4" fill="#FFFFFF"/>
+  <rect x="15.7" y="11.2" width="1.5" height="5.2" rx="0.4" fill="#FFFFFF"/>
+  <rect x="6.2" y="17.1" width="12.6" height="1.55" rx="0.5" fill="#DCEBFF"/>
+  <!-- Bi-directional funds transfer arrows (right) -->
+  <path d="M21.8 9.6h8.9m-2.5-2.5 2.7 2.5-2.7 2.5" stroke="#5DD3FF" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M31.1 15.1h-8.9m2.5-2.5-2.7 2.5 2.7 2.5" stroke="#4ADE80" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

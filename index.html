@@ -329,25 +329,24 @@
       </div>
 
       <div class="contact-ledger">
-        <a class="contact-primary-row" href="tel:+525584714372">
-          <span class="contact-label">Teléfono principal</span>
-          <span class="contact-primary-value">
-            55 8471 4372
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
-          </span>
-        </a>
+        <div class="contact-primary-band">
+          <a class="contact-primary-item" href="https://wa.me/525584714372" rel="noopener noreferrer" target="_blank">
+            <span class="contact-label">WhatsApp</span>
+            <span class="contact-primary-value">
+              55 8471 4372
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </span>
+          </a>
+          <div class="contact-primary-action">
+            <a class="btn primary" href="https://wa.me/525584714372" rel="noopener noreferrer" target="_blank">Abrir conversación</a>
+          </div>
+        </div>
 
         <ul class="contact-secondary-grid">
           <li>
             <a href="tel:+525522423281">
               <span class="contact-label">Teléfono alternativo</span>
               <strong>55 2242 3281</strong>
-            </a>
-          </li>
-          <li>
-            <a href="https://wa.me/525584714372" rel="noopener noreferrer" target="_blank">
-              <span class="contact-label">WhatsApp</span>
-              <strong>Abrir conversación</strong>
             </a>
           </li>
           <li>
@@ -423,27 +422,47 @@
     </div>
   </section>
 
-  <section class="payment-strip" id="pagos" aria-labelledby="pagos-title">
-    <div class="wrap payment-row">
-      <h2 id="pagos-title">Métodos de pago</h2>
-      <ul class="payment-methods">
-        <li class="payment-item">
-          <span>Crédito y débito</span>
-          <ul class="card-marks" aria-label="Marcas de tarjeta aceptadas">
-            <li><img src="/cerrajeria-milan/assets/brand/visa.svg" alt="Visa" width="68" height="32" decoding="async"></li>
-            <li><img src="/cerrajeria-milan/assets/brand/mastercard.svg" alt="Mastercard" width="68" height="32" decoding="async"></li>
-            <li><img src="/cerrajeria-milan/assets/brand/american-express.svg" alt="American Express" width="68" height="32" decoding="async"></li>
-          </ul>
-        </li>
-        <li class="payment-item payment-item--divider">
-          <svg class="payment-method-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.2"/><path d="M6 12h.01M18 12h.01"/></svg>
-          <span>Efectivo</span>
-        </li>
-        <li class="payment-item payment-item--divider">
-          <svg class="payment-method-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 22h18M6 18v-7M10 18v-7M14 18v-7M18 18v-7M12 2 2 7h20L12 2Z"/></svg>
-          <span>Transferencia bancaria</span>
-        </li>
-      </ul>
+  <section class="block" id="redes" aria-labelledby="redes-title">
+    <div class="wrap">
+      <div class="social-header">
+        <h2 id="redes-title">Síguenos en nuestras redes sociales</h2>
+        <p class="social-lead">Canales digitales y ubicación oficial en Google Maps.</p>
+      </div>
+
+      <div class="social-grid">
+        <div class="social-banner social-banner--pending" data-social="facebook" data-social-status="pending">
+          <img class="social-icon" src="/cerrajeria-milan/assets/brand/social-facebook.svg" width="40" height="40" alt="Facebook" decoding="async">
+          <div class="social-body">
+            <strong class="social-name">Facebook</strong>
+            <span class="social-meta">Próximamente</span>
+          </div>
+        </div>
+
+        <div class="social-banner social-banner--pending" data-social="instagram" data-social-status="pending">
+          <img class="social-icon" src="/cerrajeria-milan/assets/brand/social-instagram.svg" width="40" height="40" alt="Instagram" decoding="async">
+          <div class="social-body">
+            <strong class="social-name">Instagram</strong>
+            <span class="social-meta">Próximamente</span>
+          </div>
+        </div>
+
+        <div class="social-banner social-banner--pending" data-social="tiktok" data-social-status="pending">
+          <img class="social-icon" src="/cerrajeria-milan/assets/brand/social-tiktok.svg" width="40" height="40" alt="TikTok" decoding="async">
+          <div class="social-body">
+            <strong class="social-name">TikTok</strong>
+            <span class="social-meta">Próximamente</span>
+          </div>
+        </div>
+
+        <a class="social-banner social-banner--active" data-social="google-maps" data-social-status="active" href="https://g.page/r/CfH3uaoJtOLWEBE/" target="_blank" rel="noopener noreferrer">
+          <img class="social-icon" src="/cerrajeria-milan/assets/brand/social-google-maps.svg" width="40" height="40" alt="Google Maps" decoding="async">
+          <div class="social-body">
+            <strong class="social-name">Google Maps</strong>
+            <span class="social-meta social-meta--action">Ver ubicación</span>
+          </div>
+          <svg class="social-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+        </a>
+      </div>
     </div>
   </section>
 
@@ -479,6 +498,34 @@
           <div class="faq-answer"><p>El importe depende del tipo de trabajo y se confirma al revisar tu caso. Puedes preparar tu solicitud en la sección de Cotización.</p></div>
         </details>
       </div>
+    </div>
+  </section>
+
+  <section class="payment-strip" id="pagos" aria-labelledby="pagos-title">
+    <div class="wrap payment-row">
+      <h2 id="pagos-title">Métodos de pago</h2>
+      <ul class="payment-methods">
+        <li class="payment-item">
+          <span>Crédito y débito</span>
+          <ul class="card-marks" aria-label="Marcas de tarjeta aceptadas">
+            <li><img src="/cerrajeria-milan/assets/brand/visa.svg" alt="Visa" width="38" height="24" decoding="async"></li>
+            <li><img src="/cerrajeria-milan/assets/brand/mastercard.svg" alt="Mastercard" width="38" height="24" decoding="async"></li>
+            <li><img src="/cerrajeria-milan/assets/brand/american-express.svg" alt="American Express" width="38" height="24" decoding="async"></li>
+          </ul>
+        </li>
+        <li class="payment-item payment-item--divider">
+          <span class="payment-mark-chip" aria-hidden="true">
+            <img src="/cerrajeria-milan/assets/brand/pago-efectivo.svg" alt="" width="38" height="24" decoding="async">
+          </span>
+          <span>Efectivo</span>
+        </li>
+        <li class="payment-item payment-item--divider">
+          <span class="payment-mark-chip" aria-hidden="true">
+            <img src="/cerrajeria-milan/assets/brand/pago-transferencia.svg" alt="" width="38" height="24" decoding="async">
+          </span>
+          <span>Transferencia bancaria</span>
+        </li>
+      </ul>
     </div>
   </section>
 </main>

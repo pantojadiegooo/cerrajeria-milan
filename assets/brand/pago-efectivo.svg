@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 38 24" width="38" height="24" fill="none" aria-labelledby="pi-efectivo">
+  <title id="pi-efectivo">Efectivo</title>
+  <rect x="4" y="1.5" width="32" height="17.5" rx="2.5" fill="#0F6B43"/>
+  <rect x="2" y="4.5" width="32" height="18" rx="2.5" fill="#1A8F5C"/>
+  <rect x="2.35" y="4.85" width="31.3" height="17.3" rx="2.15" stroke="#0E5C3A" stroke-opacity="0.35" stroke-width="0.7"/>
+  <rect x="5" y="7.2" width="26" height="12.6" rx="1.6" fill="#23A46B" stroke="#C8F5DF" stroke-opacity="0.65" stroke-width="0.85"/>
+  <circle cx="8.6" cy="13.5" r="1.25" fill="#D5F7E6"/>
+  <circle cx="27.4" cy="13.5" r="1.25" fill="#D5F7E6"/>
+  <circle cx="18" cy="13.5" r="4.8" fill="#EBFBF3"/>
+  <path d="M18 10.1v6.8M19.75 11.75c-.25-.52-.9-.82-1.72-.82-.96 0-1.65.45-1.65 1.15 0 .68.58.99 1.67 1.19 1.16.21 1.8.56 1.8 1.32 0 .78-.75 1.3-1.85 1.3-.95 0-1.62-.35-1.92-.92" stroke="#116943" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
