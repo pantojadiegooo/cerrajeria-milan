@@ -387,19 +387,19 @@ export function initSite(config) {
     });
   });
 
-  /* === Interactive Coverage Map ↔ Alcaldía List Sync === */
-  const alcaldiaNodes = document.querySelectorAll('[data-alcaldia]');
-  if (alcaldiaNodes.length) {
+  /* === Interactive CDMX Map Highlighting === */
+  const mapTargets = document.querySelectorAll('[data-alcaldia], [data-alcaldia-label]');
+  if (mapTargets.length) {
     const highlightAlcaldia = name => {
-      document.querySelectorAll('[data-alcaldia], [data-alcaldia-label]').forEach(el => {
+      mapTargets.forEach(el => {
         const target = el.dataset.alcaldia ?? el.dataset.alcaldiaLabel;
         if (name && target === name) el.setAttribute('data-active', 'true');
         else el.removeAttribute('data-active');
       });
     };
 
-    alcaldiaNodes.forEach(node => {
-      const name = node.dataset.alcaldia;
+    mapTargets.forEach(node => {
+      const name = node.dataset.alcaldia ?? node.dataset.alcaldiaLabel;
       node.addEventListener('mouseenter', () => highlightAlcaldia(name));
       node.addEventListener('mouseleave', () => highlightAlcaldia(''));
       node.addEventListener('focus', () => highlightAlcaldia(name));
