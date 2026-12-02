@@ -1,0 +1,16 @@
+{
+  "name": "Cerrajería Milán",
+  "short_name": "Milán",
+  "start_url": "/cerrajeria-milan/",
+  "display": "browser",
+  "background_color": "#f1f5fc",
+  "theme_color": "#10285d",
+  "icons": [
+    {
+      "src": "/cerrajeria-milan/assets/brand/android-chrome-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

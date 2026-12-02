@@ -1,0 +1,30 @@
+.arrival-body { min-height: 100dvh; background: radial-gradient(ellipse at 90% 8%, #d4e5ff, transparent 47%), #eaf1fc; }
+.arrival-container { width: min(100% - 2rem, 42rem); margin-inline: auto; }
+.arrival-header { color: #fff; background: var(--rail); }
+.arrival-header .arrival-container { min-height: 5.1rem; display: flex; align-items: center; justify-content: space-between; gap: .7rem 1.4rem; }
+.arrival-header img { width: clamp(8.25rem, 26vw, 11.2rem); }
+.arrival-phone { display: inline-flex; align-items: center; min-height: 44px; gap: .38rem; color: #eff6ff; font-weight: 700; font-size: .94rem; }
+.arrival-phone:hover { text-decoration: underline; }
+.arrival-main { padding-block: clamp(2.4rem, 7vw, 5.2rem) 1.6rem; }
+.arrival-card { border: 1px solid #b7c9e2; border-top: 6px solid var(--blue); border-radius: 10px; padding: clamp(1.2rem, 5vw, 2.6rem); background: white; box-shadow: 0 8px 34px #173e7720; }
+.arrival-card h1 { font-size: clamp(2rem, 6.5vw, 3.85rem); margin: .63rem 0 .85rem; }
+.arrival-card h2 { font-size: clamp(1.22rem, 3.6vw, 1.65rem); text-wrap: initial; }
+.arrival-intro, .arrival-note { color: var(--muted); }
+.arrival-note { font-size: .9rem; margin-top: .36rem; }
+.departure-form { margin-top: 1.3rem; }
+.departure-form label, .departure-result label { display: block; font-weight: 700; }
+.departure-form input, .departure-result input { display: block; margin-top: .28rem; padding: .62rem .64rem; min-height: 44px; width: min(100%, 16rem); border: 1px solid #a8b9d1; border-radius: 5px; background: var(--snow); color: var(--text); font-size: 1rem; }
+.departure-result input { width: 100%; }
+.departure-form .btn { margin-top: .9rem; }
+.departure-result, .arrival-status { padding: .94rem 1rem; margin-top: 1.3rem; border-radius: 6px; border: 1px solid var(--line); background: var(--steel); }
+.departure-result p { margin-top: .42rem; }
+.departure-result label { margin-top: .65rem; }
+.arrival-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .7rem; margin-top: .8rem; }
+.arrival-actions .btn { min-height: 44px; }
+.arrival-status h2 { color: var(--blue-dark); }
+.arrival-digits { margin-top: .6rem; font: 700 clamp(2.55rem, 11vw, 5rem)/1 var(--display); color: var(--blue-dark); font-variant-numeric: tabular-nums; letter-spacing: -.035em; }
+.arrival-unit { color: var(--muted); font-size: .9rem; }
+.arrival-eta { margin-top: .8rem; font-weight: 700; }
+.arrival-help { margin-top: 1rem; }
+.arrival-back { display: inline-block; margin-top: 1rem; }
+.arrival-footer { padding-block: 1rem; border-top: 1px solid #afc0da; color: var(--muted); font-size: .875rem; }
