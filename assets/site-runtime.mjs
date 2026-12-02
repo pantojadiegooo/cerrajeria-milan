@@ -4,20 +4,29 @@ export function initSite(config) {
   const navToggle = byId('nav-toggle');
 
   function setMenu(open) {
+    if (!nav || !navToggle) return;
     nav.toggleAttribute('data-open', open);
     navToggle.setAttribute('aria-expanded', String(open));
   }
 
-  navToggle.addEventListener('click', () => setMenu(!nav.hasAttribute('data-open')));
-  nav.addEventListener('click', event => {
-    if (event.target.closest('a')) setMenu(false);
-  });
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && nav.hasAttribute('data-open')) {
-      setMenu(false);
-      navToggle.focus();
-    }
-  });
+  if (nav && navToggle) {
+    navToggle.addEventListener('click', () => setMenu(!nav.hasAttribute('data-open')));
+    nav.addEventListener('click', event => {
+      if (event.target.closest('a')) setMenu(false);
+    });
+    document.addEventListener('click', event => {
+      if (!nav.hasAttribute('data-open')) return;
+      if (!event.target.closest('#site-nav') && !event.target.closest('#nav-toggle')) {
+        setMenu(false);
+      }
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && nav.hasAttribute('data-open')) {
+        setMenu(false);
+        navToggle.focus();
+      }
+    });
+  }
 
   const form = byId('quote-form');
   const summary = byId('quote-summary');
@@ -27,6 +36,7 @@ export function initSite(config) {
   const phone = byId('phone');
   const work = byId('problem');
   const place = byId('location');
+  const availability = byId('availability');
   const customer = byId('name');
   let request = '';
 
@@ -40,11 +50,43 @@ export function initSite(config) {
     job.replaceChildren(new Option('Selecciona una opción', ''), ...jobs.map(label => new Option(label)));
   }
 
-  service.addEventListener('change', updateJobs);
+  function clearFieldError(input) {
+    input.setCustomValidity('');
+    input.removeAttribute('aria-invalid');
+    const errorEl = input.closest('label')?.querySelector('.field-error');
+    if (errorEl) errorEl.remove();
+  }
+
+  function setFieldError(input, message) {
+    input.setCustomValidity(message);
+    const label = input.closest('label');
+    const existing = label?.querySelector('.field-error');
+    if (!message) {
+      input.removeAttribute('aria-invalid');
+      if (existing) existing.remove();
+      return;
+    }
+    input.setAttribute('aria-invalid', 'true');
+    if (label) {
+      const errorEl = existing ?? document.createElement('span');
+      errorEl.className = 'field-error';
+      errorEl.setAttribute('role', 'alert');
+      errorEl.textContent = message;
+      if (!existing) label.append(errorEl);
+    }
+  }
+
+  service.addEventListener('change', () => {
+    clearFieldError(service);
+    clearFieldError(job);
+    updateJobs();
+  });
+
   document.querySelectorAll('[data-service]').forEach(action => action.addEventListener('click', event => {
     event.preventDefault();
     if (service.value !== action.dataset.service) {
       service.value = action.dataset.service;
+      clearFieldError(service);
       updateJobs();
     }
     showForm(service);
@@ -53,19 +95,33 @@ export function initSite(config) {
     window.history.replaceState(null, '', `#${destination.id}`);
   }));
 
+  function formatBytes(bytes) {
+    if (bytes < 1024 * 1024) return `${Math.max(1, Math.round(bytes / 1024))} KB`;
+    return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+  }
+
   const allowedPhotoTypes = new Set(['image/jpeg', 'image/png', 'image/webp']);
+  const photoStatusText = byId('photo-status-text');
   photos.addEventListener('change', () => {
     const files = Array.from(photos.files);
     const status = byId('photo-error');
     const list = byId('photo-list');
     let error = '';
-    if (files.length > 3) error = 'Selecciona hasta 3 fotografías.';
-    else if (files.some(file => !allowedPhotoTypes.has(file.type))) error = 'Elige archivos JPEG, PNG o WebP.';
+    if (files.length > 3) error = 'Selecciona un máximo de 3 fotografías.';
+    else if (files.some(file => !allowedPhotoTypes.has(file.type))) error = 'Solo se admiten archivos JPEG, PNG o WebP.';
     else if (files.some(file => file.size > 5 * 1024 * 1024)) error = 'Cada fotografía debe pesar 5 MB o menos.';
     if (error) photos.value = '';
+    const validFiles = error ? [] : files;
     status.textContent = error;
     status.hidden = !error;
-    list.replaceChildren(...(error ? [] : files.map(file => make('li', file.name))));
+    if (photoStatusText) {
+      photoStatusText.textContent = validFiles.length === 0
+        ? 'Ningún archivo seleccionado'
+        : validFiles.length === 1
+          ? '1 fotografía seleccionada'
+          : `${validFiles.length} fotografías seleccionadas`;
+    }
+    list.replaceChildren(...validFiles.map(file => make('li', `${file.name} (${formatBytes(file.size)})`)));
     list.hidden = !list.childElementCount;
   });
 
@@ -134,18 +190,39 @@ export function initSite(config) {
   }
 
   function validateDetails() {
-    work.setCustomValidity(work.value.trim().length >= 8 ? '' : 'Describe el problema con al menos 8 caracteres.');
-    place.setCustomValidity(place.value.trim() ? '' : 'Escribe una ubicación o alcaldía.');
-    customer.setCustomValidity(customer.value.trim() ? '' : 'Escribe tu nombre.');
     const number = phone.value.trim();
     const digits = number.replace(/\D/g, '');
-    phone.setCustomValidity(/^\+?[\d ().-]+$/.test(number) && digits.length >= 10 && digits.length <= 15
-      ? '' : 'Escribe un teléfono válido de 10 a 15 dígitos, incluida la lada.');
+    const checks = [
+      [service, service.value ? '' : 'Selecciona la categoría de servicio que necesitas.'],
+      [job, job.value ? '' : 'Selecciona el tipo de trabajo.'],
+      [work, work.value.trim().length >= 8 ? '' : 'Describe el problema con al menos 8 caracteres.'],
+      [place, place.value.trim() ? '' : 'Indica tu ubicación, colonia o alcaldía.'],
+      [availability, availability.value ? '' : 'Selecciona tu disponibilidad.'],
+      [customer, customer.value.trim() ? '' : 'Escribe tu nombre para dirigir la solicitud.'],
+      [phone, /^\+?[\d ().-]+$/.test(number) && digits.length >= 10 && digits.length <= 15
+        ? '' : 'Escribe un teléfono válido de 10 a 15 dígitos, incluida la lada.'],
+    ];
+
+    let firstInvalid = null;
+    for (const [input, message] of checks) {
+      setFieldError(input, message);
+      if (message && !firstInvalid) firstInvalid = input;
+    }
+
+    if (firstInvalid) {
+      firstInvalid.focus();
+      form.reportValidity();
+      return false;
+    }
     return form.reportValidity();
   }
 
-  [work, place, customer, phone].forEach(input => input.addEventListener('input', () => input.setCustomValidity('')));
+  [service, job, work, place, availability, customer, phone].forEach(input => {
+    const eventName = input.tagName === 'SELECT' ? 'change' : 'input';
+    input.addEventListener(eventName, () => clearFieldError(input));
+  });
 
+  form.setAttribute('novalidate', '');
   form.addEventListener('submit', event => {
     event.preventDefault();
     if (!validateDetails()) return;
@@ -156,7 +233,7 @@ export function initSite(config) {
       ['Tipo de trabajo', job.value],
       ['Descripción', work.value.trim()],
       ['Ubicación', place.value.trim()],
-      ['Disponibilidad', byId('availability').value],
+      ['Disponibilidad', availability.value],
       ['Nombre', customer.value.trim()],
       ['Teléfono', phone.value.trim()],
     ];
@@ -209,7 +286,7 @@ export function initSite(config) {
   byId('copy-request').addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(request);
-      byId('copy-status').textContent = 'Solicitud copiada.';
+      byId('copy-status').textContent = 'Solicitud copiada al portapapeles.';
     } catch {
       const manual = byId('manual-copy');
       const field = manual.querySelector('textarea');
@@ -252,7 +329,7 @@ export function initSite(config) {
     channelDialog.showModal();
     byId('channel-title').focus();
   }));
-  channelQuote.addEventListener('click', () => channelDialog.close());
+  channelQuote?.addEventListener('click', () => channelDialog.close());
 
   const gallery = byId('gallery-dialog');
   const media = byId('gallery-media');
@@ -293,16 +370,85 @@ export function initSite(config) {
     gallery.showModal();
     byId('gallery-title').focus();
   }));
-  byId('gallery-prev').addEventListener('click', () => showMedia(currentImage - 1));
-  byId('gallery-next').addEventListener('click', () => showMedia(currentImage + 1));
-  gallery.addEventListener('keydown', event => {
+  byId('gallery-prev')?.addEventListener('click', () => showMedia(currentImage - 1));
+  byId('gallery-next')?.addEventListener('click', () => showMedia(currentImage + 1));
+  gallery?.addEventListener('keydown', event => {
     if (event.target instanceof HTMLVideoElement) return;
     if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
       event.preventDefault();
       showMedia(currentImage + (event.key === 'ArrowLeft' ? -1 : 1));
     }
   });
-  gallery.addEventListener('close', () => media.replaceChildren());
+  gallery?.addEventListener('close', () => media.replaceChildren());
+
+  [channelDialog, gallery].forEach(dialog => {
+    dialog?.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
+    });
+  });
+
+  /* === Interactive Coverage Map ↔ Alcaldía List Sync === */
+  const alcaldiaNodes = document.querySelectorAll('[data-alcaldia]');
+  if (alcaldiaNodes.length) {
+    const highlightAlcaldia = name => {
+      document.querySelectorAll('[data-alcaldia], [data-alcaldia-label]').forEach(el => {
+        const target = el.dataset.alcaldia ?? el.dataset.alcaldiaLabel;
+        if (name && target === name) el.setAttribute('data-active', 'true');
+        else el.removeAttribute('data-active');
+      });
+    };
+
+    alcaldiaNodes.forEach(node => {
+      const name = node.dataset.alcaldia;
+      node.addEventListener('mouseenter', () => highlightAlcaldia(name));
+      node.addEventListener('mouseleave', () => highlightAlcaldia(''));
+      node.addEventListener('focus', () => highlightAlcaldia(name));
+      node.addEventListener('blur', () => highlightAlcaldia(''));
+    });
+  }
+
+  /* === Smooth Accessible FAQ Accordion Animation === */
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  document.querySelectorAll('.question-list details').forEach(details => {
+    const summaryEl = details.querySelector('summary');
+    const panel = details.querySelector('.faq-answer');
+    if (!summaryEl || !panel) return;
+    let animation = null;
+
+    summaryEl.addEventListener('click', event => {
+      if (reduceMotion.matches) return;
+      event.preventDefault();
+      if (animation) animation.cancel();
+      const startHeight = details.offsetHeight;
+      if (details.open) {
+        const endHeight = summaryEl.offsetHeight + 2;
+        details.style.overflow = 'hidden';
+        animation = details.animate(
+          [{ height: `${startHeight}px` }, { height: `${endHeight}px` }],
+          { duration: 220, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
+        );
+        animation.onfinish = () => {
+          details.open = false;
+          details.style.height = '';
+          details.style.overflow = '';
+          animation = null;
+        };
+      } else {
+        details.open = true;
+        const endHeight = details.offsetHeight;
+        details.style.overflow = 'hidden';
+        animation = details.animate(
+          [{ height: `${startHeight}px` }, { height: `${endHeight}px` }],
+          { duration: 240, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
+        );
+        animation.onfinish = () => {
+          details.style.height = '';
+          details.style.overflow = '';
+          animation = null;
+        };
+      }
+    });
+  });
 
   updateJobs();
   form.hidden = false;
