@@ -55,6 +55,7 @@
   --color-hover-subtle: rgba(var(--color-primary-rgb), 0.045);
   --color-dot: rgba(var(--color-primary-rgb), 0.24);
   --color-focus-ring: rgba(var(--color-accent-rgb), 0.16);
+  --color-band-tint: rgba(var(--color-primary-rgb), 0.042);
   --color-header-bg: rgba(var(--color-background-rgb), 0.94);
   --color-shadow-menu: rgba(var(--color-text-rgb), 0.12);
 
@@ -88,8 +89,8 @@
 
   /* Type, Pattern & Grid System */
   --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
-  --brand-pattern: url('/cerrajeria-milan/assets/brand/patron-cerrajeria.svg');
-  --brand-pattern-size: 420px 420px;
+  --brand-pattern: url('/cerrajeria-milan/assets/brand/patron-cerrajeria.webp');
+  --brand-pattern-size: 520px 520px;
   --container-max: 76rem;
   --gutter: clamp(1.15rem, 4.2vw, 3rem);
   --section-py: clamp(3.75rem, 6.5vw, 5.75rem);
@@ -122,7 +123,11 @@ html {
 body {
   margin: 0;
   color: var(--ink);
-  background: var(--bg-canvas);
+  background-color: var(--bg-canvas);
+  background-image: var(--brand-pattern);
+  background-repeat: repeat;
+  background-size: var(--brand-pattern-size);
+  background-position: center top;
   font: 400 1rem / 1.6 var(--font-sans);
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
@@ -220,15 +225,11 @@ section[id] {
 .block {
   padding-block: var(--section-py);
   border-top: 1px solid var(--rule);
-  background-color: var(--bg-canvas);
-  background-image: var(--brand-pattern);
-  background-repeat: repeat;
-  background-size: var(--brand-pattern-size);
-  background-position: center top;
+  background-color: transparent;
 }
 
 .block--band {
-  background-color: var(--bg-band);
+  background-color: var(--color-band-tint);
 }
 
 .sr-only,
@@ -413,11 +414,7 @@ section[id] {
 
 /* === 2. Symmetric Editorial Hero === */
 .hero {
-  background-color: var(--bg-canvas);
-  background-image: var(--brand-pattern);
-  background-repeat: repeat;
-  background-size: var(--brand-pattern-size);
-  background-position: center top;
+  background-color: transparent;
   padding-block: clamp(2.75rem, 5.5vw, 5rem) clamp(3.25rem, 6vw, 5.25rem);
 }
 
@@ -1065,11 +1062,7 @@ summary::-webkit-details-marker {
 .payment-strip {
   padding-block: clamp(2.15rem, 3.8vw, 3.1rem);
   border-top: 1px solid var(--rule);
-  background-color: var(--bg-canvas);
-  background-image: var(--brand-pattern);
-  background-repeat: repeat;
-  background-size: var(--brand-pattern-size);
-  background-position: center top;
+  background-color: transparent;
 }
 
 .payment-label {
@@ -1550,11 +1543,7 @@ a.review-name:hover {
 /* === 11. Restrained Editorial Footer === */
 .site-footer {
   border-top: 1px solid var(--rule);
-  background-color: var(--bg-band);
-  background-image: var(--brand-pattern);
-  background-repeat: repeat;
-  background-size: var(--brand-pattern-size);
-  background-position: center top;
+  background-color: var(--color-band-tint);
   color: var(--ink-muted);
 }
 
@@ -1761,7 +1750,7 @@ a.review-name:hover {
 
 @media (max-width: 680px) {
   :root {
-    --brand-pattern-size: 320px 320px;
+    --brand-pattern-size: 380px 380px;
   }
 
   .service-row {
