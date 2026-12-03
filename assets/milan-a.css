@@ -1,70 +1,107 @@
+/* === Self-Hosted Variable Typography (Zero External Render-Blocking Roundtrips) === */
 @font-face {
-  font-family: 'Milan Sans';
-  src: url('/cerrajeria-milan/assets/sans.woff') format('woff');
-  font-weight: 400;
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 400 800;
   font-display: swap;
+  src: url('/cerrajeria-milan/assets/fonts/plus-jakarta-sans-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
-  font-family: 'Milan Sans';
-  src: url('/cerrajeria-milan/assets/sans-bold.woff') format('woff');
-  font-weight: 700;
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 400 800;
   font-display: swap;
+  src: url('/cerrajeria-milan/assets/fonts/plus-jakarta-sans-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
 :root {
   color-scheme: light;
 
-  /* === Preserved Brand Strong Blues === */
-  --brand: #144a8a;
-  --brand-hover: #0e3869;
-  --brand-accent: #185caa;
-  --brand-focus: #236bc1;
+  /* ==========================================================================
+     MASTER BRAND COLOR TOKENS (Active Theme: Cerrajería Milán Blue)
+     To adapt the entire site to a different client brand color in the future
+     (green, orange, red, etc.), update ONLY the semantic tokens below.
+     ========================================================================== */
+  --color-primary: #144a8a;
+  --color-primary-strong: #0e3869;
+  --color-primary-soft: #d8e8fa;
+  --color-accent: #185caa;
+  --color-focus: #236bc1;
 
-  /* === Dominant Light-Blue Editorial Surfaces === */
-  --bg-canvas: #eef5fc;
-  --bg-band: #e4effb;
-  --bg-paper: #ffffff;
-  --bg-input: #f6fafe;
-  --bg-tint: #d8e8fa;
+  /* RGB channels for derived translucent borders, tints, and header surfaces */
+  --color-primary-rgb: 20, 74, 138;
+  --color-accent-rgb: 24, 92, 170;
+  --color-background-rgb: 238, 245, 252;
+  --color-text-rgb: 12, 32, 56;
 
-  /* === Architectural Ink === */
-  --ink: #0c2038;
-  --ink-muted: #3c546e;
-  --ink-subtle: #556c84;
-  --ink-inverse: #ffffff;
+  /* Surfaces & Backgrounds */
+  --color-background: #eef5fc;
+  --color-background-alt: #e4effb;
+  --color-surface: #ffffff;
+  --color-surface-subtle: #f6fafe;
 
-  /* === Hairline Rules & Minimal Geometry === */
-  --rule: rgba(20, 74, 138, 0.16);
-  --rule-strong: rgba(20, 74, 138, 0.28);
-  --radius-sm: 4px;
-  --radius-md: 6px;
+  /* Typography Ink */
+  --color-text: #0c2038;
+  --color-muted: #3c546e;
+  --color-subtle: #556c84;
+  --color-text-inverse: #ffffff;
 
-  /* === Semantic & Cartography === */
+  /* Derived Hairline Borders, Overlays & Interactive Tints */
+  --color-border: rgba(var(--color-primary-rgb), 0.16);
+  --color-border-strong: rgba(var(--color-primary-rgb), 0.28);
+  --color-hover-subtle: rgba(var(--color-primary-rgb), 0.045);
+  --color-dot: rgba(var(--color-primary-rgb), 0.24);
+  --color-focus-ring: rgba(var(--color-accent-rgb), 0.16);
+  --color-header-bg: rgba(var(--color-background-rgb), 0.94);
+  --color-shadow-menu: rgba(var(--color-text-rgb), 0.12);
+
+  /* Semantic Status & Cartography */
   --status-error: #b42318;
   --status-error-bg: #fef3f2;
   --star-gold: #d97706;
-  --map-covered: #144a8a;
-  --map-covered-hover: #185caa;
+  --map-covered: var(--color-primary);
+  --map-covered-hover: var(--color-accent);
   --map-neutral: #cee0f2;
   --map-neutral-hover: #c1d7ee;
 
-  /* === Type & Grid System === */
-  --font-sans: 'Plus Jakarta Sans', 'Milan Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  /* Component Aliases (Mapped strictly to Master Brand Tokens) */
+  --brand: var(--color-primary);
+  --brand-hover: var(--color-primary-strong);
+  --brand-accent: var(--color-accent);
+  --brand-focus: var(--color-focus);
+  --bg-canvas: var(--color-background);
+  --bg-band: var(--color-background-alt);
+  --bg-paper: var(--color-surface);
+  --bg-input: var(--color-surface-subtle);
+  --bg-tint: var(--color-primary-soft);
+  --ink: var(--color-text);
+  --ink-muted: var(--color-muted);
+  --ink-subtle: var(--color-subtle);
+  --ink-inverse: var(--color-text-inverse);
+  --rule: var(--color-border);
+  --rule-strong: var(--color-border-strong);
+  --radius-sm: 4px;
+  --radius-md: 6px;
+
+  /* Type & Grid System */
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
   --container-max: 76rem;
   --gutter: clamp(1.15rem, 4.2vw, 3rem);
   --section-py: clamp(3.75rem, 6.5vw, 5.75rem);
 
-  /* === Compatibility Aliases for milan-forms.css === */
-  --text: var(--ink);
-  --muted: var(--ink-muted);
-  --line: var(--rule);
-  --steel: var(--bg-band);
-  --snow: var(--bg-input);
-  --blue: var(--brand-accent);
-  --blue-deep: var(--brand);
-  --deep: var(--ink);
-  --focus: var(--brand-focus);
+  /* Compatibility Aliases for milan-forms.css */
+  --text: var(--color-text);
+  --muted: var(--color-muted);
+  --line: var(--color-border);
+  --steel: var(--color-background-alt);
+  --snow: var(--color-surface-subtle);
+  --blue: var(--color-accent);
+  --blue-deep: var(--color-primary);
+  --deep: var(--color-text);
+  --focus: var(--color-focus);
   --font: var(--font-sans);
 }
 
@@ -120,6 +157,12 @@ textarea {
 
 button {
   cursor: pointer;
+}
+
+picture {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 img {
@@ -224,6 +267,7 @@ section[id] {
   font-weight: 600;
   line-height: 1.2;
   white-space: nowrap;
+  touch-action: manipulation;
   transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.16s ease;
 }
 
@@ -266,6 +310,7 @@ section[id] {
   text-decoration: underline;
   text-underline-offset: 0.28em;
   text-decoration-thickness: 1.5px;
+  touch-action: manipulation;
   transition: color 0.16s ease;
 }
 
@@ -279,8 +324,8 @@ section[id] {
   position: sticky;
   top: 0;
   z-index: 30;
-  background: rgba(238, 245, 252, 0.92);
-  backdrop-filter: blur(12px);
+  background: var(--color-header-bg);
+  backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--rule);
 }
 
@@ -643,7 +688,7 @@ section[id] {
 
 .map-swatch--neutral {
   background: var(--map-neutral);
-  border: 1px solid rgba(20, 74, 138, 0.16);
+  border: 1px solid var(--rule);
 }
 
 .coverage-stage {
@@ -855,7 +900,7 @@ summary::-webkit-details-marker {
 }
 
 .contact-primary-item:hover {
-  background: rgba(20, 74, 138, 0.045);
+  background: var(--color-hover-subtle);
 }
 
 .contact-primary-item:hover .contact-primary-value {
@@ -867,8 +912,10 @@ summary::-webkit-details-marker {
 
 .contact-primary-action {
   display: flex;
-  align-items: center;
-  justify-content: flex-start;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.55rem;
   border-left: 1px solid var(--rule);
   padding: clamp(1.3rem, 2.4vw, 1.75rem) 0 clamp(1.3rem, 2.4vw, 1.75rem) 1.5rem;
   min-width: 0;
@@ -930,7 +977,7 @@ summary::-webkit-details-marker {
 }
 
 .contact-secondary-grid a:hover {
-  background: rgba(20, 74, 138, 0.045);
+  background: var(--color-hover-subtle);
 }
 
 .contact-secondary-grid strong {
@@ -1241,7 +1288,7 @@ a.review-name:hover {
   padding: 0;
   border: 0;
   border-radius: 999px;
-  background: rgba(20, 74, 138, 0.24);
+  background: var(--color-dot);
   transition: width 0.2s ease, background-color 0.2s ease;
 }
 
@@ -1460,7 +1507,7 @@ a.review-name:hover {
 .footer-nav a {
   display: inline-flex;
   align-items: center;
-  min-height: 40px;
+  min-height: 44px;
   font-size: 0.9125rem;
   font-weight: 500;
   color: var(--ink-muted);
@@ -1487,7 +1534,7 @@ a.review-name:hover {
 }
 
 .footer-bottom .text-link {
-  min-height: 40px;
+  min-height: 44px;
   font-size: 0.84375rem;
 }
 
@@ -1589,6 +1636,7 @@ a.review-name:hover {
     inset: 100% 0 auto;
     background: var(--bg-canvas);
     border-bottom: 1px solid var(--rule-strong);
+    box-shadow: 0 14px 30px var(--color-shadow-menu);
     padding: 0.5rem var(--gutter) 0.9rem;
     gap: 0;
   }
@@ -1613,11 +1661,11 @@ a.review-name:hover {
 
   .hero-grid {
     grid-template-columns: 1fr;
-    gap: 2.15rem;
+    gap: 2rem;
   }
 
   .hero-frame {
-    width: min(100%, 17.5rem);
+    width: min(100%, 16rem);
   }
 
   .services-head {
@@ -1636,22 +1684,33 @@ a.review-name:hover {
 
 @media (max-width: 680px) {
   .service-row {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas:
-      "photo"
-      "num"
-      "title"
-      "detail";
-    gap: 0.65rem;
+      "num photo"
+      "title photo"
+      "detail detail";
+    gap: 0.25rem 1.15rem;
+    align-items: center;
+    padding-block: 1.5rem;
   }
 
   .service-photo {
-    width: 6.75rem;
-    justify-self: start;
+    width: 5.5rem;
+    justify-self: end;
+    align-self: center;
   }
 
   .service-num {
-    padding-top: 0.35rem;
+    padding-top: 0;
+    align-self: end;
+  }
+
+  .service-title {
+    align-self: start;
+  }
+
+  .service-detail {
+    margin-top: 0.45rem;
   }
 
   .contact-primary-band,
@@ -1660,12 +1719,13 @@ a.review-name:hover {
   }
 
   .contact-primary-item {
-    padding: 1.25rem 0 0.85rem;
+    padding: 1.25rem 0 1rem;
   }
 
   .contact-primary-action {
     border-left: 0;
-    padding: 0 0 1.35rem;
+    border-top: 1px solid var(--rule);
+    padding: 1.15rem 0 1.35rem;
   }
 
   .contact-secondary-grid li + li {
@@ -1700,23 +1760,63 @@ a.review-name:hover {
   }
 }
 
-@media (max-width: 460px) {
+@media (max-width: 480px) {
   :root {
     --gutter: 1rem;
   }
 
+  .hero {
+    padding-block: 1.85rem 2.6rem;
+  }
+
+  .hero-lead {
+    margin-top: 1.15rem;
+  }
+
   .hero-actions {
+    margin-top: 1.35rem;
     grid-template-columns: 1fr;
   }
 
   .hero-actions .btn {
     width: 100%;
+    min-height: 3.15rem;
+  }
+
+  .hero-trust {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+  }
+
+  .hero-trust-item {
+    padding-inline: 0.35rem;
+  }
+
+  .hero-trust-item strong {
+    font-size: 0.875rem;
+  }
+
+  .hero-frame {
+    width: min(100%, 14.5rem);
+  }
+
+  .contact-primary-action .btn {
+    width: 100%;
+    min-height: 3.1rem;
+    white-space: normal;
   }
 
   .coverage-sidebar {
     flex-direction: column;
     align-items: flex-start;
     gap: 1rem;
+  }
+
+  .payment-methods {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.95rem;
+    width: 100%;
   }
 
   .payment-item {

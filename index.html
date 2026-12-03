@@ -21,14 +21,14 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Logotipo de Cerrajería Milán">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="/cerrajeria-milan/assets/milan-forms.css">
+<link rel="preload" as="font" type="font/woff2" href="/cerrajeria-milan/assets/fonts/plus-jakarta-sans-latin.woff2" crossorigin>
 <link rel="stylesheet" href="/cerrajeria-milan/assets/milan-a.css">
+<link rel="preload" href="/cerrajeria-milan/assets/milan-forms.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="/cerrajeria-milan/assets/milan-forms.css"></noscript>
+<link rel="modulepreload" href="/cerrajeria-milan/assets/site-runtime.mjs">
+<link rel="modulepreload" href="/cerrajeria-milan/assets/milan-a-data.mjs">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Locksmith","name":"Cerrajería Milán","url":"https://pantojadiegooo.github.io/cerrajeria-milan","description":"Cerrajería Milán: cerrajería de emergencia 24/7 en Iztapalapa, Tláhuac e Iztacalco. Apertura de autos y casas, llaves de auto con chip y cerrajería para negocios.","telephone":"+525584714372","email":"Cerrajeriamilan@hotmail.com","logo":"https://pantojadiegooo.github.io/cerrajeria-milan/assets/brand/logo-principal.png","areaServed":[{"@type":"AdministrativeArea","name":"Iztapalapa","containedInPlace":{"@type":"City","name":"Ciudad de México"}},{"@type":"AdministrativeArea","name":"Tláhuac","containedInPlace":{"@type":"City","name":"Ciudad de México"}},{"@type":"AdministrativeArea","name":"Iztacalco","containedInPlace":{"@type":"City","name":"Ciudad de México"}}],"contactPoint":[{"@type":"ContactPoint","telephone":"+525584714372","contactType":"emergencias","hoursAvailable":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"00:00","closes":"23:59"},"availableLanguage":"es"},{"@type":"ContactPoint","telephone":"+525522423281","contactType":"emergencias","hoursAvailable":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"00:00","closes":"23:59"},"availableLanguage":"es"}]}</script>
 <script type="module" src="/cerrajeria-milan/assets/milan-a.mjs"></script>
-<script type="module" src="/cerrajeria-milan/assets/milan-reviews.mjs"></script>
 </head>
 <body id="inicio">
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -36,7 +36,11 @@
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="#inicio" aria-label="Cerrajería Milán, inicio">
-      <img src="/cerrajeria-milan/assets/brand/logo-principal.png" width="600" height="233" alt="Cerrajería Milán">
+      <picture>
+        <source type="image/avif" srcset="/cerrajeria-milan/assets/brand/logo-principal-300.avif 300w, /cerrajeria-milan/assets/brand/logo-principal-480.avif 480w" sizes="(max-width: 768px) 144px, 184px">
+        <source type="image/webp" srcset="/cerrajeria-milan/assets/brand/logo-principal-240.webp 240w, /cerrajeria-milan/assets/brand/logo-principal-400.webp 400w, /cerrajeria-milan/assets/brand/logo-principal-600.webp 600w" sizes="(max-width: 768px) 144px, 184px">
+        <img src="/cerrajeria-milan/assets/brand/logo-principal.png" width="600" height="233" decoding="async" alt="Cerrajería Milán">
+      </picture>
     </a>
     <nav class="site-nav" id="site-nav" aria-label="Navegación principal">
       <a href="#servicios">Servicios</a>
@@ -57,7 +61,11 @@
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <h1 class="hero-brand-logo" id="hero-title">
-          <img src="/cerrajeria-milan/assets/brand/03_logo_negro_transparente.png" width="1024" height="366" fetchpriority="high" alt="Cerrajería Milán">
+          <picture>
+            <source type="image/avif" srcset="/cerrajeria-milan/assets/brand/logo-hero-negro-560.avif 560w, /cerrajeria-milan/assets/brand/logo-hero-negro-1024.avif 1024w" sizes="(max-width: 480px) 328px, (max-width: 1024px) 420px, 448px">
+            <source type="image/webp" srcset="/cerrajeria-milan/assets/brand/logo-hero-negro-480.webp 480w, /cerrajeria-milan/assets/brand/logo-hero-negro-1024.webp 1024w" sizes="(max-width: 480px) 328px, (max-width: 1024px) 420px, 448px">
+            <img src="/cerrajeria-milan/assets/brand/03_logo_negro_transparente.png" width="1024" height="366" fetchpriority="high" decoding="sync" alt="Cerrajería Milán">
+          </picture>
         </h1>
         <p class="hero-role">Cerrajería de emergencia.</p>
         <p class="hero-availability">24/7</p>
@@ -78,7 +86,11 @@
 
       <div class="hero-visual">
         <div class="hero-frame">
-          <img src="/cerrajeria-milan/assets/brand/maps_logo_claro_1080x1080.png" width="1024" height="1024" fetchpriority="high" alt="Emblema circular de Cerrajería Milán">
+          <picture>
+            <source type="image/avif" srcset="/cerrajeria-milan/assets/brand/maps-logo-claro-320.avif 320w, /cerrajeria-milan/assets/brand/maps-logo-claro-560.avif 560w, /cerrajeria-milan/assets/brand/maps-logo-claro-800.avif 800w" sizes="(max-width: 480px) 232px, (max-width: 768px) 256px, 392px">
+            <source type="image/webp" srcset="/cerrajeria-milan/assets/brand/maps-logo-claro-320.webp 320w, /cerrajeria-milan/assets/brand/maps-logo-claro-560.webp 560w, /cerrajeria-milan/assets/brand/maps-logo-claro-800.webp 800w" sizes="(max-width: 480px) 232px, (max-width: 768px) 256px, 392px">
+            <img src="/cerrajeria-milan/assets/brand/maps_logo_claro_1080x1080.png" width="1024" height="1024" fetchpriority="high" decoding="async" alt="Emblema circular de Cerrajería Milán">
+          </picture>
         </div>
       </div>
     </div>
@@ -103,7 +115,11 @@
             </a>
           </div>
           <div class="service-photo">
-            <img src="/cerrajeria-milan/assets/brand/maps_logo_claro_1080x1080.png" alt="Cerrajería Milán · Servicio automotriz" width="1024" height="1024" loading="lazy" decoding="async">
+            <picture>
+              <source type="image/avif" srcset="/cerrajeria-milan/assets/brand/maps-logo-claro-320.avif 320w, /cerrajeria-milan/assets/brand/maps-logo-claro-560.avif 560w" sizes="(max-width: 680px) 88px, 152px">
+              <source type="image/webp" srcset="/cerrajeria-milan/assets/brand/maps-logo-claro-320.webp 320w, /cerrajeria-milan/assets/brand/maps-logo-claro-560.webp 560w" sizes="(max-width: 680px) 88px, 152px">
+              <img src="/cerrajeria-milan/assets/brand/maps_logo_claro_1080x1080.png" alt="Cerrajería Milán · Servicio automotriz" width="1024" height="1024" loading="lazy" decoding="async">
+            </picture>
           </div>
         </article>
 
@@ -118,7 +134,11 @@
             </a>
           </div>
           <div class="service-photo">
-            <img src="/cerrajeria-milan/assets/brand/maps_logo_claro_1080x1080.png" alt="Cerrajería Milán · Servicio residencial" width="1024" height="1024" loading="lazy" decoding="async">
+            <picture>
+              <source type="image/avif" srcset="/cerrajeria-milan/assets/brand/maps-logo-claro-320.avif 320w, /cerrajeria-milan/assets/brand/maps-logo-claro-560.avif 560w" sizes="(max-width: 680px) 88px, 152px">
+              <source type="image/webp" srcset="/cerrajeria-milan/assets/brand/maps-logo-claro-320.webp 320w, /cerrajeria-milan/assets/brand/maps-logo-claro-560.webp 560w" sizes="(max-width: 680px) 88px, 152px">
+              <img src="/cerrajeria-milan/assets/brand/maps_logo_claro_1080x1080.png" alt="Cerrajería Milán · Servicio residencial" width="1024" height="1024" loading="lazy" decoding="async">
+            </picture>
           </div>
         </article>
 
@@ -133,7 +153,11 @@
             </a>
           </div>
           <div class="service-photo">
-            <img src="/cerrajeria-milan/assets/brand/maps_logo_claro_1080x1080.png" alt="Cerrajería Milán · Servicio empresarial" width="1024" height="1024" loading="lazy" decoding="async">
+            <picture>
+              <source type="image/avif" srcset="/cerrajeria-milan/assets/brand/maps-logo-claro-320.avif 320w, /cerrajeria-milan/assets/brand/maps-logo-claro-560.avif 560w" sizes="(max-width: 680px) 88px, 152px">
+              <source type="image/webp" srcset="/cerrajeria-milan/assets/brand/maps-logo-claro-320.webp 320w, /cerrajeria-milan/assets/brand/maps-logo-claro-560.webp 560w" sizes="(max-width: 680px) 88px, 152px">
+              <img src="/cerrajeria-milan/assets/brand/maps_logo_claro_1080x1080.png" alt="Cerrajería Milán · Servicio empresarial" width="1024" height="1024" loading="lazy" decoding="async">
+            </picture>
           </div>
         </article>
       </div>
@@ -338,7 +362,8 @@
             </span>
           </a>
           <div class="contact-primary-action">
-            <a class="btn primary" href="https://wa.me/525584714372" rel="noopener noreferrer" target="_blank">Abrir conversación</a>
+            <span class="contact-label">Número de teléfono principal</span>
+            <a class="btn primary" href="https://wa.me/525584714372" rel="noopener noreferrer" target="_blank">Abrir conversación · 55 8471 4372</a>
           </div>
         </div>
 
@@ -431,7 +456,7 @@
 
       <div class="social-grid">
         <div class="social-banner social-banner--pending" data-social="facebook" data-social-status="pending">
-          <img class="social-icon" src="/cerrajeria-milan/assets/brand/social-facebook.svg" width="40" height="40" alt="Facebook" decoding="async">
+          <img class="social-icon" src="/cerrajeria-milan/assets/brand/social-facebook.svg" width="40" height="40" alt="Facebook" loading="lazy" decoding="async">
           <div class="social-body">
             <strong class="social-name">Facebook</strong>
             <span class="social-meta">Próximamente</span>
@@ -439,7 +464,7 @@
         </div>
 
         <div class="social-banner social-banner--pending" data-social="instagram" data-social-status="pending">
-          <img class="social-icon" src="/cerrajeria-milan/assets/brand/social-instagram.svg" width="40" height="40" alt="Instagram" decoding="async">
+          <img class="social-icon" src="/cerrajeria-milan/assets/brand/social-instagram.svg" width="40" height="40" alt="Instagram" loading="lazy" decoding="async">
           <div class="social-body">
             <strong class="social-name">Instagram</strong>
             <span class="social-meta">Próximamente</span>
@@ -447,7 +472,7 @@
         </div>
 
         <div class="social-banner social-banner--pending" data-social="tiktok" data-social-status="pending">
-          <img class="social-icon" src="/cerrajeria-milan/assets/brand/social-tiktok.svg" width="40" height="40" alt="TikTok" decoding="async">
+          <img class="social-icon" src="/cerrajeria-milan/assets/brand/social-tiktok.svg" width="40" height="40" alt="TikTok" loading="lazy" decoding="async">
           <div class="social-body">
             <strong class="social-name">TikTok</strong>
             <span class="social-meta">Próximamente</span>
@@ -455,7 +480,7 @@
         </div>
 
         <a class="social-banner social-banner--active" data-social="google-maps" data-social-status="active" href="https://g.page/r/CfH3uaoJtOLWEBE/" target="_blank" rel="noopener noreferrer">
-          <img class="social-icon" src="/cerrajeria-milan/assets/brand/social-google-maps.svg" width="40" height="40" alt="Google Maps" decoding="async">
+          <img class="social-icon" src="/cerrajeria-milan/assets/brand/social-google-maps.svg" width="40" height="40" alt="Google Maps" loading="lazy" decoding="async">
           <div class="social-body">
             <strong class="social-name">Google Maps</strong>
             <span class="social-meta social-meta--action">Ver ubicación</span>
@@ -508,20 +533,20 @@
         <li class="payment-item">
           <span>Crédito y débito</span>
           <ul class="card-marks" aria-label="Marcas de tarjeta aceptadas">
-            <li><img src="/cerrajeria-milan/assets/brand/visa.svg" alt="Visa" width="38" height="24" decoding="async"></li>
-            <li><img src="/cerrajeria-milan/assets/brand/mastercard.svg" alt="Mastercard" width="38" height="24" decoding="async"></li>
-            <li><img src="/cerrajeria-milan/assets/brand/american-express.svg" alt="American Express" width="38" height="24" decoding="async"></li>
+            <li><img src="/cerrajeria-milan/assets/brand/visa.svg" alt="Visa" width="38" height="24" loading="lazy" decoding="async"></li>
+            <li><img src="/cerrajeria-milan/assets/brand/mastercard.svg" alt="Mastercard" width="38" height="24" loading="lazy" decoding="async"></li>
+            <li><img src="/cerrajeria-milan/assets/brand/american-express.svg" alt="American Express" width="38" height="24" loading="lazy" decoding="async"></li>
           </ul>
         </li>
         <li class="payment-item payment-item--divider">
           <span class="payment-mark-chip" aria-hidden="true">
-            <img src="/cerrajeria-milan/assets/brand/pago-efectivo.svg" alt="" width="38" height="24" decoding="async">
+            <img src="/cerrajeria-milan/assets/brand/pago-efectivo.svg" alt="" width="38" height="24" loading="lazy" decoding="async">
           </span>
           <span>Efectivo</span>
         </li>
         <li class="payment-item payment-item--divider">
           <span class="payment-mark-chip" aria-hidden="true">
-            <img src="/cerrajeria-milan/assets/brand/pago-transferencia.svg" alt="" width="38" height="24" decoding="async">
+            <img src="/cerrajeria-milan/assets/brand/pago-transferencia.svg" alt="" width="38" height="24" loading="lazy" decoding="async">
           </span>
           <span>Transferencia bancaria</span>
         </li>
@@ -534,7 +559,11 @@
   <div class="wrap">
     <div class="footer-top">
       <a class="brand" href="#inicio" aria-label="Cerrajería Milán, inicio">
-        <img src="/cerrajeria-milan/assets/brand/logo-principal.png" width="600" height="233" alt="Cerrajería Milán">
+        <picture>
+          <source type="image/avif" srcset="/cerrajeria-milan/assets/brand/logo-principal-300.avif 300w, /cerrajeria-milan/assets/brand/logo-principal-480.avif 480w" sizes="148px">
+          <source type="image/webp" srcset="/cerrajeria-milan/assets/brand/logo-principal-240.webp 240w, /cerrajeria-milan/assets/brand/logo-principal-400.webp 400w" sizes="148px">
+          <img src="/cerrajeria-milan/assets/brand/logo-principal.png" width="600" height="233" loading="lazy" decoding="async" alt="Cerrajería Milán">
+        </picture>
       </a>
       <nav class="footer-nav" aria-label="Navegación al pie">
         <a href="#servicios">Servicios</a>

@@ -39,6 +39,7 @@ export function initSite(config) {
   const availability = byId('availability');
   const customer = byId('name');
   let request = '';
+  let selectedPhotos = [];
 
   function getService() {
     return config.catalog.find(item => item.id === service.value);
@@ -102,27 +103,50 @@ export function initSite(config) {
 
   const allowedPhotoTypes = new Set(['image/jpeg', 'image/png', 'image/webp']);
   const photoStatusText = byId('photo-status-text');
+
+  function renderSelectedPhotos() {
+    const list = byId('photo-list');
+    if (photoStatusText) {
+      photoStatusText.textContent = selectedPhotos.length === 0
+        ? 'Ningún archivo seleccionado'
+        : selectedPhotos.length === 1
+          ? '1 fotografía seleccionada'
+          : `${selectedPhotos.length} fotografías seleccionadas`;
+    }
+    list.replaceChildren(...selectedPhotos.map((file, idx) => {
+      const item = document.createElement('li');
+      item.append(make('span', `${file.name} (${formatBytes(file.size)})`));
+      const removeBtn = make('button', '×');
+      removeBtn.type = 'button';
+      removeBtn.className = 'photo-remove';
+      removeBtn.setAttribute('aria-label', `Quitar fotografía ${file.name}`);
+      removeBtn.addEventListener('click', () => {
+        selectedPhotos = selectedPhotos.filter((_, i) => i !== idx);
+        if (!selectedPhotos.length) photos.value = '';
+        renderSelectedPhotos();
+      });
+      item.append(removeBtn);
+      return item;
+    }));
+    list.hidden = !selectedPhotos.length;
+  }
+
   photos.addEventListener('change', () => {
     const files = Array.from(photos.files);
     const status = byId('photo-error');
-    const list = byId('photo-list');
     let error = '';
     if (files.length > 3) error = 'Selecciona un máximo de 3 fotografías.';
     else if (files.some(file => !allowedPhotoTypes.has(file.type))) error = 'Solo se admiten archivos JPEG, PNG o WebP.';
     else if (files.some(file => file.size > 5 * 1024 * 1024)) error = 'Cada fotografía debe pesar 5 MB o menos.';
-    if (error) photos.value = '';
-    const validFiles = error ? [] : files;
+    if (error) {
+      photos.value = '';
+      selectedPhotos = [];
+    } else {
+      selectedPhotos = files;
+    }
     status.textContent = error;
     status.hidden = !error;
-    if (photoStatusText) {
-      photoStatusText.textContent = validFiles.length === 0
-        ? 'Ningún archivo seleccionado'
-        : validFiles.length === 1
-          ? '1 fotografía seleccionada'
-          : `${validFiles.length} fotografías seleccionadas`;
-    }
-    list.replaceChildren(...validFiles.map(file => make('li', `${file.name} (${formatBytes(file.size)})`)));
-    list.hidden = !list.childElementCount;
+    renderSelectedPhotos();
   });
 
   const money = new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN', currencyDisplay: 'code' });
@@ -152,27 +176,128 @@ export function initSite(config) {
     return { rows, subtotal, additional, total, note };
   }
 
+  function getPhotoShareMode(files, text) {
+    if (!files.length || typeof navigator.share !== 'function' || typeof navigator.canShare !== 'function') {
+      return 'none';
+    }
+    const shareTitle = 'Solicitud de cotización · Cerrajería Milán';
+    try {
+      if (navigator.canShare({ files, title: shareTitle, text })) return 'files-and-text';
+    } catch {
+      // Fallback check below
+    }
+    try {
+      if (navigator.canShare({ files })) return 'files-only';
+    } catch {
+      // Unsupported
+    }
+    return 'none';
+  }
+
+  function downloadSelectedPhotos(files) {
+    files.forEach((file, idx) => {
+      setTimeout(() => {
+        const href = URL.createObjectURL(file);
+        const anchor = document.createElement('a');
+        anchor.href = href;
+        anchor.download = file.name || `fotografia-${idx + 1}.jpg`;
+        document.body.append(anchor);
+        anchor.click();
+        anchor.remove();
+        setTimeout(() => URL.revokeObjectURL(href), 1500);
+      }, idx * 180);
+    });
+    byId('copy-status').textContent = files.length === 1
+      ? 'Se descargó la fotografía para que puedas adjuntarla manualmente en WhatsApp.'
+      : `Se descargaron las ${files.length} fotografías para que puedas adjuntarlas manualmente en WhatsApp.`;
+  }
+
   function buildDelivery() {
     const actions = byId('delivery-actions');
     actions.replaceChildren();
+    const hasPhotos = selectedPhotos.length > 0;
+    const shareMode = hasPhotos ? getPhotoShareMode(selectedPhotos, request) : 'none';
+    const body = encodeURIComponent(request);
+
     let note = 'El contacto está por confirmar. Guarda el resumen para compartirlo cuando tengas un canal disponible.';
     if (config.hasWhatsapp || config.hasEmail) {
-      note = 'Revisa el mensaje y confirma el envío en la aplicación que se abra. Agrega las fotos directamente en esa aplicación.';
+      note = 'Revisa el mensaje y confirma el envío en la aplicación que se abra.';
     }
     if (config.hasWhatsapp && config.whatsappDeliveryNote) {
       note = config.whatsappDeliveryNote;
     } else if (config.hasEmail && config.emailDeliveryNote) {
       note = config.emailDeliveryNote;
     }
-    const body = encodeURIComponent(request);
-    if (config.hasWhatsapp) {
-      const whatsapp = make('a', 'Continuar en WhatsApp');
-      whatsapp.className = 'btn primary';
-      whatsapp.href = `https://wa.me/${config.contact.whatsapp}?text=${body}`;
-      whatsapp.target = '_blank';
-      whatsapp.rel = 'noopener noreferrer';
-      actions.append(whatsapp);
+
+    if (hasPhotos && shareMode !== 'none') {
+      note = shareMode === 'files-and-text'
+        ? 'Toca «Compartir solicitud con fotos» y elige WhatsApp en el menú de tu teléfono para enviar el texto junto con tus fotografías.'
+        : 'Toca «Compartir solicitud con fotos» para elegir WhatsApp y enviar tus fotografías; también copiamos el texto para pegarlo si tu aplicación lo solicita.';
+
+      const shareBtn = make('button', 'Compartir solicitud con fotos');
+      shareBtn.type = 'button';
+      shareBtn.id = 'share-request';
+      shareBtn.className = 'btn primary';
+      shareBtn.addEventListener('click', async () => {
+        const statusEl = byId('copy-status');
+        try {
+          if (shareMode === 'files-and-text') {
+            await navigator.share({
+              title: 'Solicitud de cotización · Cerrajería Milán',
+              text: request,
+              files: selectedPhotos,
+            });
+          } else {
+            try { await navigator.clipboard.writeText(request); } catch { /* noop */ }
+            await navigator.share({ files: selectedPhotos });
+          }
+          statusEl.textContent = 'Se abrió el menú del sistema con tu solicitud y fotografías. Confirma el envío dentro de WhatsApp.';
+        } catch (err) {
+          if (err?.name === 'AbortError') {
+            statusEl.textContent = 'Compartición cancelada. Tus datos y fotografías siguen listos aquí sin cambios.';
+          } else {
+            statusEl.textContent = 'No se pudo abrir la compartición directa en este navegador. Puedes abrir WhatsApp y adjuntar las fotografías manualmente.';
+            if (!byId('download-photos')) {
+              const dlBtn = make('button', selectedPhotos.length === 1 ? 'Descargar fotografía' : 'Descargar fotografías');
+              dlBtn.type = 'button';
+              dlBtn.id = 'download-photos';
+              dlBtn.className = 'btn secondary';
+              dlBtn.addEventListener('click', () => downloadSelectedPhotos(selectedPhotos));
+              actions.append(dlBtn);
+            }
+          }
+        }
+      });
+      actions.append(shareBtn);
+
+      if (config.hasWhatsapp) {
+        const whatsapp = make('a', 'Abrir WhatsApp (solo texto)');
+        whatsapp.className = 'btn secondary';
+        whatsapp.href = `https://wa.me/${config.contact.whatsapp}?text=${body}`;
+        whatsapp.target = '_blank';
+        whatsapp.rel = 'noopener noreferrer';
+        actions.append(whatsapp);
+      }
+    } else {
+      if (config.hasWhatsapp) {
+        const whatsapp = make('a', 'Continuar en WhatsApp');
+        whatsapp.className = 'btn primary';
+        whatsapp.href = `https://wa.me/${config.contact.whatsapp}?text=${body}`;
+        whatsapp.target = '_blank';
+        whatsapp.rel = 'noopener noreferrer';
+        actions.append(whatsapp);
+      }
+      if (hasPhotos) {
+        note = 'Este navegador no permite adjuntar archivos automáticamente al abrir WhatsApp. 1) Toca «Continuar en WhatsApp» para abrir el mensaje. 2) En el chat, adjunta tus fotografías manualmente (puedes descargarlas desde aquí si las necesitas).';
+        const dlBtn = make('button', selectedPhotos.length === 1 ? 'Descargar fotografía' : 'Descargar fotografías');
+        dlBtn.type = 'button';
+        dlBtn.id = 'download-photos';
+        dlBtn.className = 'btn secondary';
+        dlBtn.addEventListener('click', () => downloadSelectedPhotos(selectedPhotos));
+        actions.append(dlBtn);
+      }
     }
+
     if (config.hasEmail) {
       const email = make('a', 'Abrir correo');
       email.className = 'btn secondary';
@@ -237,8 +362,7 @@ export function initSite(config) {
       ['Nombre', customer.value.trim()],
       ['Teléfono', phone.value.trim()],
     ];
-    const files = Array.from(photos.files);
-    if (files.length) detail.push(['Fotos seleccionadas', files.map(file => file.name).join(', ')]);
+    if (selectedPhotos.length) detail.push(['Fotos seleccionadas', selectedPhotos.map(file => file.name).join(', ')]);
 
     const pricing = estimate(selected, job.value);
     const label = pricing.total === null ? 'Importe por confirmar' : 'Estimación preliminar';
@@ -267,7 +391,7 @@ export function initSite(config) {
       `Costos adicionales: ${asMoney(pricing.additional)}`,
       `Total estimado: ${asMoney(pricing.total)}`,
       pricing.note,
-      ...(files.length ? ['Las fotografías se adjuntan por separado.'] : []),
+      ...(selectedPhotos.length ? ['Incluye fotografías adjuntas o por enviar en el chat.'] : []),
     ].join('\n');
     buildDelivery();
     byId('copy-status').textContent = '';
@@ -387,10 +511,11 @@ export function initSite(config) {
     });
   });
 
-  /* === Interactive CDMX Map Highlighting === */
+  /* === Interactive CDMX Map Highlighting (Desktop Hover & Mobile Tap) === */
   const mapTargets = document.querySelectorAll('[data-alcaldia], [data-alcaldia-label]');
   if (mapTargets.length) {
-    const highlightAlcaldia = name => {
+    let pinnedAlcaldia = '';
+    const renderAlcaldia = name => {
       mapTargets.forEach(el => {
         const target = el.dataset.alcaldia ?? el.dataset.alcaldiaLabel;
         if (name && target === name) el.setAttribute('data-active', 'true');
@@ -400,10 +525,14 @@ export function initSite(config) {
 
     mapTargets.forEach(node => {
       const name = node.dataset.alcaldia ?? node.dataset.alcaldiaLabel;
-      node.addEventListener('mouseenter', () => highlightAlcaldia(name));
-      node.addEventListener('mouseleave', () => highlightAlcaldia(''));
-      node.addEventListener('focus', () => highlightAlcaldia(name));
-      node.addEventListener('blur', () => highlightAlcaldia(''));
+      node.addEventListener('mouseenter', () => renderAlcaldia(name));
+      node.addEventListener('mouseleave', () => renderAlcaldia(pinnedAlcaldia));
+      node.addEventListener('focus', () => renderAlcaldia(name));
+      node.addEventListener('blur', () => renderAlcaldia(pinnedAlcaldia));
+      node.addEventListener('click', () => {
+        pinnedAlcaldia = pinnedAlcaldia === name ? '' : name;
+        renderAlcaldia(pinnedAlcaldia);
+      });
     });
   }
 
@@ -452,4 +581,10 @@ export function initSite(config) {
 
   updateJobs();
   form.hidden = false;
+
+  /* === Lazy Google Reviews Loader (Only downloads module if real feed is configured) === */
+  const reviewFeedSection = document.querySelector('[data-review-feed]');
+  if (reviewFeedSection?.dataset.reviewFeed?.trim()) {
+    import('./milan-reviews.mjs').catch(() => {});
+  }
 }

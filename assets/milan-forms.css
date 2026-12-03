@@ -96,9 +96,9 @@ input:focus,
 select:focus,
 textarea:focus {
   outline: none;
-  background: #ffffff;
-  border-color: var(--brand, var(--blue-deep, #144a8a));
-  box-shadow: 0 0 0 3px rgba(24, 92, 170, 0.16);
+  background: var(--color-surface, #ffffff);
+  border-color: var(--color-primary, var(--brand, var(--blue-deep, #144a8a)));
+  box-shadow: 0 0 0 3px var(--color-focus-ring, rgba(24, 92, 170, 0.16));
 }
 
 input[aria-invalid="true"],
@@ -116,7 +116,7 @@ textarea[aria-invalid="true"]:focus {
 
 input::placeholder,
 textarea::placeholder {
-  color: var(--ink-subtle, var(--muted, #556c84));
+  color: var(--color-subtle, var(--ink-subtle, var(--muted, #556c84)));
   opacity: 0.86;
 }
 
@@ -128,24 +128,24 @@ textarea {
 select {
   appearance: none;
   padding-right: 2.35rem;
-  background: var(--bg-input, #f6fafe) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23144a8a' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 0.78rem center;
+  background: var(--bg-input, #f6fafe) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%230c2038' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 0.78rem center;
 }
 
 select:focus {
-  background-color: #ffffff;
+  background-color: var(--color-surface, #ffffff);
 }
 
 .file-field {
   padding: 0.95rem 1.05rem;
-  border: 1px dashed var(--rule-strong, rgba(20, 74, 138, 0.3));
+  border: 1px dashed var(--color-border-strong, var(--rule-strong, rgba(20, 74, 138, 0.3)));
   border-radius: var(--radius-sm, 4px);
-  background: var(--bg-input, #f6fafe);
+  background: var(--color-surface-subtle, var(--bg-input, #f6fafe));
   transition: border-color 0.16s ease, background-color 0.16s ease;
 }
 
 .file-field:focus-within {
-  border-color: var(--brand, #144a8a);
-  background: #ffffff;
+  border-color: var(--color-primary, var(--brand, #144a8a));
+  background: var(--color-surface, #ffffff);
 }
 
 .file-field > label {
@@ -177,12 +177,12 @@ select:focus {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  min-height: 2.55rem;
+  min-height: 2.75rem;
   padding: 0.45rem 0.95rem;
-  border: 1px solid var(--brand, #144a8a);
+  border: 1px solid var(--color-primary, var(--brand, #144a8a));
   border-radius: var(--radius-sm, 4px);
-  background: #ffffff;
-  color: var(--brand, var(--blue-deep, #144a8a));
+  background: var(--color-surface, #ffffff);
+  color: var(--color-primary, var(--brand, var(--blue-deep, #144a8a)));
   font-size: 0.875rem;
   font-weight: 600;
   transition: background-color 0.15s ease, color 0.15s ease;
@@ -194,8 +194,8 @@ select:focus {
 }
 
 .file-control:hover .file-picker-btn {
-  background: var(--brand, #144a8a);
-  color: #ffffff;
+  background: var(--color-primary, var(--brand, #144a8a));
+  color: var(--color-text-inverse, #ffffff);
 }
 
 .file-control:focus-within .file-picker-btn {
@@ -304,13 +304,35 @@ input::file-selector-button {
 .photo-list li {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  padding: 0.28rem 0.62rem;
+  gap: 0.45rem;
+  padding: 0.32rem 0.5rem 0.32rem 0.7rem;
   border-radius: var(--radius-sm, 4px);
-  background: #ffffff;
-  border: 1px solid var(--rule, var(--line, rgba(20, 74, 138, 0.16)));
-  color: var(--ink, var(--text, #0c2038));
+  background: var(--color-surface, #ffffff);
+  border: 1px solid var(--color-border, var(--rule, var(--line, rgba(20, 74, 138, 0.16))));
+  color: var(--color-text, var(--ink, var(--text, #0c2038)));
   font-weight: 500;
+}
+
+.photo-remove {
+  display: inline-grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-primary-soft, var(--bg-tint, #d8e8fa));
+  color: var(--color-primary, var(--brand, #144a8a));
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1;
+  flex: 0 0 auto;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.photo-remove:hover {
+  background: var(--color-primary, var(--brand, #144a8a));
+  color: var(--color-text-inverse, #ffffff);
 }
 
 /* === Summary View === */
@@ -566,8 +588,8 @@ ul.card-marks li {
   place-items: center;
   min-height: 2.25rem;
   min-width: 3.9rem;
-  background: #ffffff;
-  border: 1px solid var(--rule, var(--line, rgba(20, 74, 138, 0.16)));
+  background: var(--color-surface, #ffffff);
+  border: 1px solid var(--color-border, var(--rule, var(--line, rgba(20, 74, 138, 0.16))));
   border-radius: 4px;
   padding: 0.22rem 0.32rem;
 }
@@ -583,6 +605,13 @@ ul.card-marks img {
     grid-template-columns: 1fr;
   }
 
+  input,
+  select,
+  textarea {
+    font-size: 1rem;
+    min-height: 3.05rem;
+  }
+
   .quote-summary dl div {
     grid-template-columns: 1fr;
     gap: 0.12rem;
@@ -593,7 +622,34 @@ ul.card-marks img {
     align-items: stretch;
   }
 
+  .form-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .form-actions .btn {
+    width: 100%;
+    min-height: 48px;
+  }
+
+  .form-actions .text-link {
+    justify-content: center;
+    min-height: 44px;
+  }
+
   table {
-    min-width: 19rem;
+    min-width: 0;
+    font-size: 0.8125rem;
+  }
+
+  th,
+  td {
+    padding: 0.55rem 0.42rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .quote-box {
+    padding: 1.25rem 1.05rem;
   }
 }
